@@ -1,0 +1,24 @@
+Linguagem Recursiva (R) - Cópia de Cadeia e Múltiplos Balanceamentos
+
+1. Descrição em Português das Linguagens
+Linguagem Principal (Cópia de Cadeia): A linguagem consiste em duas metades exatas de zeros e uns, separadas pelo caractere especial "#". O conteúdo que aparece antes do separador deve ser repetido de forma perfeitamente idêntica após ele.
+Linguagem Secundária (Balanceamento Triplo): A cadeia consiste em um número "n" de letras 'a', seguidas do exato mesmo número de letras 'b', e terminando com o mesmo número de letras 'c'. Ambas as linguagens exigem memória irrestrita e movimentação bidirecional na fita.
+
+2. Definição Formal e Notação Matemática
+Linguagem Principal: L1 = { w#w | w ∈ {0, 1}* }
+Linguagem Secundária: L2 = { a^n b^n c^n | n >= 0 }
+
+3. Alfabetos Utilizados (Máquina Principal L1)
+Alfabeto de Entrada (Σ): {0, 1, #}
+Alfabeto da Fita (Γ): {0, 1, #, X, Y, A, B, _} (Onde _ representa o símbolo Branco)
+
+4. Cadeias de Teste (Exemplos para L1)
+Cadeias Aceitas:
+* "01#01" (Padrão clássico de cópia)
+* "#" (Caso de borda: a substring w tem tamanho 0)
+* "000#000" (Cadeia estendida com repetição única)
+
+Cadeias Rejeitadas:
+* "01#10" (Metades de mesmo tamanho, mas caracteres em ordem diferente)
+* "01#010" (A segunda metade possui um caractere excedente)
+* "0#0#" (Caracteres separadores múltiplos invalidam a estrutura sintática)

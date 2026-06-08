@@ -1,0 +1,6 @@
+({x}[x]),True
+(),True
+x,True
+([)],False
+((x),False
+x),False

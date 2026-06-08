@@ -1,0 +1,49 @@
+Linguagem Livre de Contexto (LLC) - Expressões Balanceadas
+
+1. Descrição em Português da Linguagem
+A linguagem consiste em expressões simbólicas contendo parênteses "()", colchetes "[]" e chaves "{}" devidamente balanceados e aninhados. Para representar o conteúdo interno da expressão (como variáveis, números ou operadores matemáticos), utiliza-se o símbolo genérico "x". Uma cadeia é válida se cada delimitador aberto for fechado pelo delimitador correspondente na ordem inversa de abertura.
+
+2. Definição Formal e Notação Matemática
+A linguagem pode ser gerada pela Gramática Livre de Contexto G = (V, Σ, R, S), onde:
+V = {S}
+Σ = {(, ), [, ], {, }, x}
+R (Regras de Produção):
+S -> SS
+S -> (S)
+S -> [S]
+S -> {S}
+S -> x
+S -> ε
+
+Formalmente, L = { w ∈ Σ* | w é derivável por S }
+
+3. Alfabetos Utilizados
+Alfabeto da Fita (Σ): {(, ), [, ], {, }, x}
+Alfabeto da Pilha (Γ): {Z0, (, [, {}
+(Onde Z0 é o símbolo inicial da base da pilha)
+
+4. Cadeias de Teste (Exemplos)
+Cadeias Aceitas:
+* "x" (Cadeia mínima válida)
+* "({x}[x])" (Aninhamento correto de múltiplos tipos)
+* "()" (Caso de borda: cadeia vazia de conteúdo, apenas delimitadores)
+
+Cadeias Rejeitadas:
+* "([)]" (Fechamento em ordem incorreta)
+* "((x)" (Delimitador aberto não fechado)
+* "x)" (Fechamento sem abertura correspondente)
+
+5. Prova de Não-Regularidade via Lema do Bombeamento
+Para provar que a linguagem de parênteses balanceados L não é regular, supomos por contradição que L é regular.
+Pelo Lema do Bombeamento para Linguagens Regulares, existe um comprimento de bombeamento p >= 1.
+Escolhemos a cadeia s = (^p )^p, ou seja, p parênteses esquerdos seguidos de p parênteses direitos. Claramente s ∈ L e |s| = 2p >= p.
+O lema afirma que s pode ser dividida em s = xyz, onde:
+1. |y| > 0
+2. |xy| <= p
+3. Para todo i >= 0, xy^iz ∈ L
+
+Como |xy| <= p, a substring y consiste inteiramente de parênteses esquerdos "(".
+Seja y = (^k, onde k > 0.
+Se bombearmos i = 2, a nova cadeia será xy^2z. Esta cadeia terá p + k parênteses esquerdos e p parênteses direitos.
+Como p + k ≠ p, os parênteses não estão balanceados, logo xy^2z ∉ L.
+Isso contradiz o Lema do Bombeamento. Portanto, a suposição inicial é falsa e L não é uma Linguagem Regular.

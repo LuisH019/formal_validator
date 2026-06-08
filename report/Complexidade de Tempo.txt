@@ -1,0 +1,10 @@
+Discussão sobre o Crescimento do Número de Passos (Complexidade de Tempo)
+
+1. Nível LR (DFA - Validador de IPv4)
+O autômato finito processa a cadeia em uma única passagem, estritamente da esquerda para a direita. O número de aplicações da função de transição é exatamente igual ao número de caracteres lidos. Portanto, o crescimento de passos em relação ao tamanho da entrada (N) é perfeitamente linear, caracterizando uma complexidade O(N).
+
+2. Nível LLC (PDA - Expressões Balanceadas)
+O autômato com pilha também processa a fita de entrada de forma unidirecional. Para cada caractere da cadeia original lido, ocorre uma transição que manipula o topo da pilha. A única diferença matemática para o DFA é a execução de um passo extra ao final para a transição vazia (epsilon) de aceitação. O comportamento permanece linear, com crescimento estrito de N+1 passos, mantendo a complexidade O(N).
+
+3. Nível R (Máquina de Turing - Cópias e Balanceamento Múltiplo)
+O modelo computacional da Máquina de Turing realiza múltiplos vaivéns (sweeps) sobre a fita para comparar posições opostas ou marcar caracteres iterativamente. Por exemplo, na linguagem w#w, para casar um símbolo do primeiro bloco com o seu par correspondente no segundo bloco, a cabeça de leitura viaja até o caractere "#" e retorna. Esse deslocamento aumenta a cada novo caractere validado, gerando uma progressão aritmética de movimentos físicos. O acúmulo desses movimentos resulta em um número de passos que cresce de forma quadrática em relação ao tamanho da cadeia original, resultando em uma complexidade de tempo O(N^2).

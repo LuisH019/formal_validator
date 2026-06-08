@@ -1,0 +1,6 @@
+01#01,True
+#,True
+000#000,True
+01#10,False
+01#010,False
+0#0#,False
